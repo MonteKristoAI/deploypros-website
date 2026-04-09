@@ -4410,3 +4410,739 @@ input[type="range"]::-webkit-slider-thumb {
   .section--dark, .section--gradient { background: #fff; color: #000; }
   a[href]::after { content: " (" attr(href) ")"; font-size: 0.8em; color: #666; }
 }
+
+/* =============================================
+   MOBILE COMPREHENSIVE FIX (375px target)
+   DESKTOP REMAINS UNTOUCHED — all rules scoped
+   ============================================= */
+@media (max-width: 768px) {
+
+  /* --- Global Mobile Typography --- */
+  h1, h2 {
+    word-break: break-word !important;
+  }
+  .text-hero {
+    font-size: clamp(2rem, 9vw, 2.75rem) !important;
+    line-height: 1.1 !important;
+  }
+  .section-subtitle {
+    font-size: 0.95rem !important;
+    max-width: 100% !important;
+  }
+  .section-header {
+    margin-bottom: var(--space-10) !important;
+  }
+  /* Muted text more visible on mobile */
+  .color-muted-dark,
+  .text-on-dark-muted {
+    color: var(--gray-300) !important;
+  }
+
+  /* --- Global Mobile Spacing --- */
+  .section {
+    padding: var(--space-12) 0 !important;
+  }
+  .container {
+    padding: 0 var(--space-5) !important;
+  }
+
+  /* --- Homepage Hero Mobile --- */
+  .hero > .container {
+    max-width: 100% !important;
+  }
+  .hero .trust-strip {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  /* --- Stats Bar Mobile --- */
+  .stats-bar .container {
+    padding: var(--space-4) var(--space-4) !important;
+  }
+  .stat-number {
+    font-size: clamp(1.25rem, 5vw, 1.75rem) !important;
+  }
+
+  /* --- Partner Marquee Mobile --- */
+  .partner-section {
+    padding-top: var(--space-8) !important;
+    padding-bottom: var(--space-8) !important;
+  }
+  .partner-section-title {
+    font-size: var(--text-sm) !important;
+  }
+  .partner-logo-pill {
+    font-size: 0.85rem !important;
+    padding: var(--space-3) var(--space-5) !important;
+  }
+
+  /* --- Split Section (Old Way vs Pros Way) Mobile --- */
+  .split-section {
+    grid-template-columns: 1fr !important;
+    min-height: auto !important;
+  }
+  .split-left, .split-right {
+    padding: var(--space-10) var(--space-6) !important;
+  }
+
+  /* --- Services Grid Mobile --- */
+  .services-grid {
+    grid-template-columns: 1fr !important;
+    gap: var(--space-4) !important;
+  }
+  .service-hero-card {
+    min-height: 280px !important;
+  }
+  .service-hero-content {
+    padding: var(--space-6) !important;
+  }
+  .service-hero-content h3 {
+    font-size: var(--text-h3) !important;
+  }
+  .service-card {
+    padding: var(--space-6) !important;
+  }
+
+  /* --- DPROMPT Features (Stacking Cards) Mobile --- */
+  .cap-item {
+    grid-template-columns: auto 1fr !important;
+    padding: var(--space-6) !important;
+    position: relative !important;
+    top: auto !important;
+    box-shadow: none !important;
+  }
+  .cap-number {
+    display: none !important;
+  }
+  .cap-icon {
+    width: 48px !important;
+    height: 48px !important;
+  }
+  .cap-stats {
+    flex-wrap: wrap !important;
+    gap: var(--space-3) !important;
+  }
+
+  /* --- DPROMPT Architecture Pipeline Mobile --- */
+  .arch-layer-cards {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: var(--space-2) !important;
+  }
+  .arch-card {
+    padding: var(--space-3) !important;
+    font-size: var(--text-xs) !important;
+  }
+  .arch-engine {
+    flex-direction: column !important;
+    text-align: center !important;
+  }
+  .arch-engine-title {
+    font-size: var(--text-h3) !important;
+  }
+  .arch-engine-features {
+    justify-content: center !important;
+  }
+  .arch-feature-tag {
+    font-size: 0.65rem !important;
+    padding: var(--space-1) var(--space-3) !important;
+  }
+
+  /* --- DPROMPT Comparison Grid Mobile --- */
+  .cmp-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .cmp-col-header--bad,
+  .cmp-col-header--good {
+    grid-column: 1 !important;
+  }
+  .cmp-label {
+    background: rgba(0, 212, 255, 0.08) !important;
+    margin-top: var(--space-3) !important;
+    padding: var(--space-3) var(--space-4) !important;
+    border-radius: var(--radius-md) !important;
+    font-size: 0.9rem !important;
+  }
+  .cmp-cell {
+    padding: var(--space-3) var(--space-4) !important;
+  }
+
+  /* --- Case Studies Fade Sections Mobile --- */
+  .cs-fade-section {
+    min-height: auto !important;
+    flex-direction: column !important;
+  }
+  .cs-fade-bg {
+    position: relative !important;
+    width: 100% !important;
+    height: 220px !important;
+  }
+  .cs-fade-bg--right::after,
+  .cs-fade-bg--left::after {
+    background: linear-gradient(180deg, transparent 30%, var(--navy) 100%) !important;
+  }
+  .cs-fade-section:nth-child(even) .cs-fade-bg--right::after,
+  .cs-fade-section:nth-child(even) .cs-fade-bg--left::after {
+    background: linear-gradient(180deg, transparent 30%, var(--navy-light) 100%) !important;
+  }
+  .cs-fade-bg::before {
+    display: none !important;
+  }
+  .cs-fade-content {
+    max-width: 100% !important;
+    padding: var(--space-6) 0 var(--space-10) !important;
+  }
+  .cs-fade-content--right {
+    margin-left: 0 !important;
+  }
+  .cs-fade-content h2 {
+    font-size: var(--text-h2) !important;
+  }
+  .cs-challenge-solution {
+    grid-template-columns: 1fr !important;
+    gap: var(--space-3) !important;
+  }
+  .cs-metrics-row {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: var(--space-2) !important;
+  }
+  .cs-metric {
+    padding: var(--space-3) !important;
+  }
+  .cs-metric-val {
+    font-size: 1.25rem !important;
+  }
+
+  /* --- Coverage Section Mobile --- */
+  .cov-layout {
+    grid-template-columns: 1fr !important;
+    gap: var(--space-8) !important;
+  }
+  .cov-stats {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: var(--space-3) !important;
+  }
+  .cov-stat-val {
+    font-size: 1.25rem !important;
+  }
+  .cov-grid {
+    grid-template-columns: repeat(5, 1fr) !important;
+  }
+
+  /* --- FAQ Layout Mobile --- */
+  .faq-layout {
+    grid-template-columns: 1fr !important;
+    gap: var(--space-6) !important;
+  }
+  .faq-header-side {
+    position: static !important;
+  }
+  .faq-trigger {
+    font-size: 1rem !important;
+    padding: var(--space-4) 0 !important;
+  }
+
+  /* --- Blog Post Hero Mobile --- */
+  .blog-post-hero {
+    min-height: 50vh !important;
+    padding-bottom: var(--space-8) !important;
+  }
+  .blog-article-header h1 {
+    font-size: var(--text-h2) !important;
+  }
+  .blog-article-body {
+    max-width: 100% !important;
+  }
+
+  /* --- Contact Page Mobile --- */
+  .hero-contact-panel,
+  .hero-results-dashboard,
+  .hero-service-grid,
+  .hero-featured-card {
+    max-width: 100% !important;
+  }
+
+  /* --- DPROMPT Integration Marquee Mobile --- */
+  .integ-pill {
+    padding: var(--space-3) var(--space-4) !important;
+    gap: var(--space-2) !important;
+  }
+  .integ-pill strong {
+    font-size: var(--text-sm) !important;
+  }
+
+  /* --- Footer Mobile --- */
+  .footer-content {
+    grid-template-columns: 1fr !important;
+    gap: var(--space-6) !important;
+  }
+  .footer-bottom {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: var(--space-3) !important;
+  }
+
+  /* --- Mobile CTA Bar --- */
+  .mobile-cta-bar {
+    padding: var(--space-3) var(--space-4) !important;
+  }
+
+  /* --- Sub-page Hero Mobile --- */
+  .hero--sub {
+    min-height: auto !important;
+    padding-top: calc(var(--header-height) + var(--space-8)) !important;
+    padding-bottom: var(--space-8) !important;
+  }
+  .hero-sub-layout {
+    grid-template-columns: 1fr !important;
+    gap: var(--space-6) !important;
+  }
+  .hero-sub-right {
+    justify-content: flex-start !important;
+  }
+  .hero--sub .text-hero {
+    font-size: clamp(1.75rem, 8vw, 2.5rem) !important;
+  }
+
+  /* --- Glass panels full width on mobile --- */
+  .glass-panel {
+    border-radius: var(--radius-lg) !important;
+  }
+
+  /* --- DPROMPT Hero (dprompt.html specific) --- */
+  .hero--mini {
+    min-height: auto !important;
+    padding-bottom: var(--space-10) !important;
+  }
+
+  /* --- Dashboard Mockup Mobile (compact) --- */
+  .dashboard-mockup--hero {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .dashboard-metrics {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: var(--space-2) !important;
+  }
+  .dashboard-metrics--3col {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+  .metric-card {
+    padding: var(--space-2) !important;
+  }
+  .metric-card-value {
+    font-size: 1.25rem !important;
+  }
+  .metric-card-label {
+    font-size: 0.6rem !important;
+  }
+  .dashboard-body {
+    padding: var(--space-3) !important;
+  }
+  .dashboard-table {
+    font-size: 0.6rem !important;
+  }
+  .dashboard-table th,
+  .dashboard-table td {
+    padding: var(--space-1) var(--space-2) !important;
+  }
+
+  /* --- Homepage Hero Split Mobile --- */
+  .hero-split, .hero-split--55, .hero-split--60 {
+    gap: var(--space-6) !important;
+  }
+
+  /* --- Stats Bar Compact --- */
+  .stats-bar .container {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: var(--space-2) !important;
+  }
+  .stat-label {
+    font-size: 0.6rem !important;
+    line-height: 1.2 !important;
+  }
+
+  /* --- Split Section (Old Way/Pros Way) --- */
+  .split-item p {
+    font-size: var(--text-sm) !important;
+  }
+  .split-item-icon {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  /* --- Service Cards tighter --- */
+  .service-card h4 {
+    font-size: 1.1rem !important;
+  }
+  .service-card p {
+    font-size: var(--text-sm) !important;
+  }
+  .service-hero-card--sm {
+    min-height: 220px !important;
+  }
+  .service-hero-content h3 {
+    font-size: 1.25rem !important;
+  }
+
+  /* --- DPROMPT Feature Cards Compact --- */
+  .dprompt-feature-card {
+    padding: var(--space-5) !important;
+  }
+  .dprompt-feature-icon {
+    width: 44px !important;
+    height: 44px !important;
+    margin-bottom: var(--space-3) !important;
+  }
+  .dprompt-feature-card h4 {
+    font-size: 1rem !important;
+  }
+  .dprompt-feature-card p {
+    font-size: var(--text-sm) !important;
+  }
+  .dprompt-features {
+    gap: var(--space-4) !important;
+    margin-bottom: var(--space-8) !important;
+  }
+  .dprompt-dashboard-wrap {
+    max-width: 100% !important;
+  }
+
+  /* --- Case Study Preview Cards (homepage) --- */
+  .card-gradient-border {
+    padding: var(--space-5) !important;
+  }
+  .card-gradient-border h4 {
+    font-size: 1rem !important;
+    line-height: 1.3 !important;
+  }
+  .card-gradient-border p {
+    font-size: var(--text-sm) !important;
+  }
+  .card-gradient-border .stat-number {
+    font-size: 1.25rem !important;
+  }
+  .img-aspect-video {
+    aspect-ratio: 16/9 !important;
+    max-height: 180px !important;
+  }
+
+  /* --- Steps Flow (How It Works) --- */
+  .steps-flow {
+    gap: var(--space-6) !important;
+  }
+  .step-card {
+    padding: var(--space-5) !important;
+  }
+
+  /* --- Testimonial Cards --- */
+  .testimonial-card {
+    flex: 0 0 280px !important;
+    padding: var(--space-5) !important;
+  }
+  .testimonial-text {
+    font-size: 0.9rem !important;
+  }
+
+  /* --- Booking Wizard Compact --- */
+  .wizard-container {
+    padding: var(--space-4) !important;
+  }
+
+  /* --- Contact Form / Section --- */
+  .content-60-40 {
+    grid-template-columns: 1fr !important;
+    gap: var(--space-6) !important;
+  }
+  .contact-form-sticky {
+    position: static !important;
+  }
+
+  /* --- Chatbot bubble fix --- */
+  .chatbot-btn {
+    bottom: 80px !important;
+    right: 12px !important;
+    width: 48px !important;
+    height: 48px !important;
+  }
+  .chatbot-welcome-bubble {
+    bottom: 140px !important;
+    right: 12px !important;
+    max-width: 200px !important;
+    font-size: var(--text-xs) !important;
+  }
+
+  /* --- Coverage Section (Services) --- */
+  .cov-stat {
+    padding: var(--space-3) !important;
+  }
+  .cov-stat-val {
+    font-size: 1.1rem !important;
+  }
+
+  /* --- CTA Sections spacing --- */
+  .section-header .btn {
+    margin-top: var(--space-6) !important;
+  }
+
+  /* --- Blog Cards --- */
+  .blog-card-body {
+    padding: var(--space-4) !important;
+  }
+  .blog-card-title {
+    font-size: 1rem !important;
+    line-height: 1.3 !important;
+  }
+  .blog-card-excerpt {
+    font-size: var(--text-sm) !important;
+  }
+
+  /* --- About Page --- */
+  .about-values {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* --- Reduce excessive section heights --- */
+  .section--dark,
+  .section--gradient,
+  .section--gray,
+  .section--navy-light {
+    overflow: hidden !important;
+  }
+
+/* === Mission / Vision Cards (About page) === */
+.mv-card {
+  background: var(--navy-light);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-xl);
+  padding: var(--space-10);
+}
+.mv-card h3 {
+  color: var(--white) !important;
+  font-size: var(--text-h2) !important;
+  margin-bottom: var(--space-4) !important;
+}
+.mv-card p {
+  color: var(--text-on-dark);
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+.mv-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-lg);
+  background: rgba(0, 212, 255, 0.1);
+  color: var(--electric);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-6);
+}
+.mv-icon--vision {
+  background: rgba(108, 92, 231, 0.12);
+  color: var(--pulse);
+}
+
+  /* --- Hero Grid BG lighter on mobile for perf --- */
+  .hero-grid::before,
+  .hero-grid::after {
+    display: none !important;
+  }
+
+  /* ===================================================
+     LEVEL 100 MOBILE FIXES
+     =================================================== */
+
+  /* --- DPROMPT Hero: fix overflow on subtitle and content --- */
+  .hero--dprompt .hero-content {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  .hero--dprompt .section-subtitle,
+  .hero--dprompt .hero-enter {
+    max-width: 100% !important;
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+  }
+  .hero--dprompt .text-hero {
+    font-size: clamp(2.5rem, 12vw, 3.5rem) !important;
+  }
+
+  /* --- ALL Dashboard Mockups: horizontal scroll wrapper --- */
+  .dashboard-body {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  .dashboard-table {
+    font-size: 0.7rem !important;
+    min-width: 500px !important;
+  }
+  .dashboard-table th,
+  .dashboard-table td {
+    padding: 6px 8px !important;
+    white-space: nowrap !important;
+  }
+  /* Hide less important columns on mobile */
+  .dashboard-table th:nth-child(n+6),
+  .dashboard-table td:nth-child(n+6) {
+    display: none !important;
+  }
+
+  /* --- Dashboard metrics: ensure 3 cols max, readable --- */
+  .dashboard-metrics {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+  .dashboard-metrics > :nth-child(n+4) {
+    display: none !important;
+  }
+  .metric-card-value {
+    font-size: 1.5rem !important;
+  }
+  .metric-card-label {
+    font-size: 0.65rem !important;
+  }
+
+  /* --- DPROMPT Section 5 full dashboard: scroll wrapper --- */
+  .dashboard-mockup {
+    overflow: hidden !important;
+  }
+
+  /* --- Footer links: bigger touch targets --- */
+  .footer-links a {
+    min-height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    font-size: var(--text-sm) !important;
+  }
+  .footer-bottom-link {
+    padding: var(--space-2) var(--space-3) !important;
+    min-height: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+  .footer-social-link {
+    width: 44px !important;
+    height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* --- Chatbot: position above mobile CTA bar, smaller --- */
+  .chatbot-btn {
+    bottom: 85px !important;
+    right: 16px !important;
+    width: 44px !important;
+    height: 44px !important;
+    z-index: 30 !important;
+  }
+  .chatbot-btn svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  .chatbot-welcome-bubble {
+    bottom: 140px !important;
+    right: 16px !important;
+    max-width: 220px !important;
+    font-size: 0.75rem !important;
+    padding: var(--space-3) var(--space-4) !important;
+  }
+  .chatbot-panel {
+    width: calc(100% - 32px) !important;
+    right: 16px !important;
+    bottom: 85px !important;
+    max-height: 60vh !important;
+  }
+
+  /* --- Comparison Grid: stack as cards not table --- */
+  .cmp-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+  }
+  .cmp-col-header {
+    display: none !important;
+  }
+  .cmp-label {
+    background: rgba(0, 212, 255, 0.08) !important;
+    padding: var(--space-4) var(--space-5) !important;
+    font-size: 1rem !important;
+    border-radius: 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  }
+  .cmp-cell {
+    padding: var(--space-3) var(--space-5) !important;
+    font-size: var(--text-sm) !important;
+  }
+  .cmp-cell--bad::before {
+    content: 'Manual: ';
+    font-weight: 600;
+    color: rgba(255, 82, 82, 0.5);
+  }
+  .cmp-cell--good::before {
+    content: 'DPROMPT: ';
+    font-weight: 600;
+    color: rgba(0, 230, 118, 0.5);
+  }
+
+  /* --- Architecture Pipeline compact --- */
+  .arch-layer--hero {
+    padding: var(--space-5) !important;
+  }
+  .arch-engine-icon {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  /* --- Capability Cards (DPROMPT): tighter --- */
+  .cap-item {
+    margin-top: var(--space-3) !important;
+  }
+  .cap-item + .cap-item {
+    margin-top: var(--space-3) !important;
+  }
+  .cap-body h3 {
+    font-size: 1.1rem !important;
+  }
+  .cap-body p {
+    font-size: 0.85rem !important;
+    line-height: 1.6 !important;
+  }
+
+  /* --- Service Hero Card: remove min-height on photo cards --- */
+  .service-hero-card {
+    min-height: 260px !important;
+  }
+
+  /* --- Integration pills: smaller for marquee --- */
+  .integ-pill {
+    padding: var(--space-2) var(--space-4) !important;
+  }
+  .integ-pill strong {
+    font-size: 0.8rem !important;
+  }
+  .integ-pill span {
+    display: none !important;
+  }
+
+  /* --- ROI Calculator (DPROMPT) --- */
+  .roi-results {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* --- Timeline items (DPROMPT) --- */
+  .timeline-item {
+    padding-left: var(--space-8) !important;
+  }
+
+  /* --- General: prevent any horizontal overflow --- */
+  main, section, .container {
+    max-width: 100vw !important;
+  }
+
+  /* --- Global: ensure all images respect container --- */
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+}
